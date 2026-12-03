@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow Rounds — لعبة زومبي مجانية</title>
+<meta name="description" content="Hollow Rounds: لعبة تصويب زومبي مجانية. 100 مرحلة، 400 سلاح، زعماء. لويندوز وماك ولينكس وأندرويد وآيفون.">
+<meta name="theme-color" content="#0b0505">
+<meta property="og:title" content="Hollow Rounds">
+<meta property="og:description" content="لعبة تصويب زومبي مجانية: 100 مرحلة، 400 سلاح، زعماء.">
+<meta property="og:image" content="shots/l2.jpg">
+<link rel="icon" href="play/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="play/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070303;--panel:#140808;--line:#3a1515;--red:#c4161c;--red2:#ff3b30;--gold:#f2c14e;--txt:#eee;--dim:#a99}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+code{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.9em;direction:ltr;unicode-bidi:embed;word-break:break-all}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#070303d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #2a0e0e}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:Cinzel,serif;font-weight:900;letter-spacing:2px}
+.brand img{width:34px;height:34px;border-radius:8px}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{text-decoration:none;color:var(--dim);font-weight:600;padding:6px 10px;border-radius:8px}
+.top nav a:hover{color:#fff}
+.lang{cursor:pointer;border:1px solid var(--line);background:#0008;color:#fff;border-radius:8px;padding:5px 12px;font:600 14px inherit;font-family:inherit}
+@media(max-width:640px){.top nav a{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;padding:90px 16px 60px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(shots/l2.jpg) center/cover;filter:saturate(.85) brightness(.45)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,#0000 0,#070303cc 65%),linear-gradient(#0000 60%,var(--bg))}
+.hero h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(46px,11vw,116px);line-height:.95;margin:0;color:#b5151a;text-shadow:0 4px 0 #2a0505,0 0 40px #c4161c66;letter-spacing:4px}
+.hero p.tag{font-size:clamp(17px,2.6vw,22px);color:#ddd;margin:18px auto 30px;max-width:620px}
+.cta{display:inline-flex;gap:10px;align-items:center;text-decoration:none;background:var(--red);color:#fff;font-weight:800;font-size:19px;padding:14px 28px;border-radius:12px;box-shadow:0 8px 30px #c4161c55;transition:.15s;border:1px solid #ff5a50}
+.cta:hover{transform:translateY(-2px);background:#d81e24}
+.cta svg{width:22px;height:22px}
+.sub{margin-top:12px;color:var(--dim);font-size:14px}
+.sub a{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.chip{background:#000a;border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px;color:#ddd}
+.chip b{color:var(--gold)}
+
+section{padding:64px 0;scroll-margin-top:50px}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;text-align:center}
+h2+.lead{text-align:center;color:var(--dim);margin:0 auto 34px;max-width:600px}
+
+/* downloads */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:940px){.grid{grid-template-columns:1fr 1fr}.card.rec{grid-column:1/-1}}
+@media(max-width:330px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;transition:.15s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 40px #f2c14e22}
+.card .badge{display:none;position:absolute;top:-11px;inset-inline-start:14px;background:var(--gold);color:#000;font-weight:800;font-size:12px;border-radius:99px;padding:2px 10px}
+.card.rec .badge{display:block}
+.card svg{width:38px;height:38px;fill:#fff}
+.card b{font-size:21px}
+.card .meta{color:var(--dim);font-size:14px}
+.card .size{display:block;color:#ccc;font-weight:600}
+.card .go{margin-top:auto;padding-top:10px;color:var(--red2);font-weight:800}
+.card.rec .go{color:var(--gold)}
+.relinfo{text-align:center;color:var(--dim);margin-top:18px;font-size:14px}
+.relinfo b{color:var(--gold)}
+
+/* shots */
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.shots button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;grid-column:span 2}
+.shots button:nth-child(1),.shots button:nth-child(2){grid-column:span 3}
+.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.shots button:hover img{transform:scale(1.04)}
+@media(max-width:700px){.shots{grid-template-columns:1fr 1fr}.shots button,.shots button:nth-child(1),.shots button:nth-child(2){grid-column:span 1}.shots button:nth-child(1){grid-column:span 2}}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;place-items:center;padding:16px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.feat{background:linear-gradient(160deg,#1a0909,#0d0505);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feat .n{font-family:Cinzel,serif;font-weight:900;font-size:34px;color:var(--red2);line-height:1}
+.feat b{display:block;font-size:19px;margin:8px 0 4px}
+.feat p{margin:0;color:var(--dim);font-size:15px}
+
+/* install */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red2);font-size:22px}
+details[open] summary::after{content:"−"}
+details div{padding:0 0 16px;color:#ccc}
+details ol{margin:0;padding-inline-start:22px}
+details li{margin:4px 0}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px}
+[data-en]{display:none}
+html[lang=en] [data-ar]{display:none}
+html[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><img src="play/icons/icon-180.png" alt="">HOLLOW ROUNDS</a>
+  <nav>
+    <a href="#download"><span data-ar>تحميل</span><span data-en>Download</span></a>
+    <a href="#shots"><span data-ar>صور</span><span data-en>Screenshots</span></a>
+    <a href="#install"><span data-ar>التثبيت</span><span data-en>Install</span></a>
+    <button class="lang" id="langBtn">English</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>HOLLOW<br>ROUNDS</h1>
+    <p class="tag"><span data-ar>انجُ من الليل، مرحلة بعد مرحلة. لعبة تصويب زومبي مجانية تشتغل على كل أجهزتك.</span><span data-en>Survive the night, round after round. A free zombie shooter for every device you own.</span></p>
+    <a class="cta" id="mainCta" href="#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      <span id="ctaText"><span data-ar>حمّل اللعبة</span><span data-en>Download</span></span>
+    </a>
+    <div class="sub"><span data-ar>أو</span><span data-en>or</span> <a href="play/"><span data-ar>العب مباشرة بالمتصفح</span><span data-en>play right in your browser</span></a></div>
+    <div class="chips">
+      <span class="chip"><span data-ar>مجانية</span><span data-en>Free</span></span>
+      <span class="chip"><span data-ar>عربي</span><span data-en>Arabic</span> + English</span>
+      <span class="chip"><span data-ar>تتحدّث لحالها</span><span data-en>Auto-updates</span></span>
+      <span class="chip" id="verChip" hidden></span>
+    </div>
+  </div>
+</div>
+
+<section id="download">
+  <div class="wrap">
+    <h2><span data-ar>حمّل لجهازك</span><span data-en>Get it for your device</span></h2>
+    <p class="lead"><span data-ar>نسخة لكل نظام. كلها نفس اللعبة ونفس التحديثات.</span><span data-en>One build per system. Same game, same updates.</span></p>
+    <div class="grid" id="cards">
+      <a class="card" data-os="windows" data-file="Hollow-Rounds-Windows.exe">
+        <span class="badge"><span data-ar>مناسبة لجهازك</span><span data-en>Your device</span></span>
+        <svg viewBox="0 0 24 24"><path d="M3 5.1l7.4-1v7.2H3zm8.3-1.2L21 2.5v8.8h-9.7zM3 12.6h7.4v7.3L3 18.9zm8.3 0H21v8.9l-9.7-1.4z"/></svg>
+        <b><span data-ar>ويندوز</span><span data-en>Windows</span></b>
+        <span class="meta">Windows 10/11 · .exe <span class="size"></span></span>
+        <span class="go"><span data-ar>تحميل ←</span><span data-en>Download →</span></span>
+      </a>
+      <a class="card" data-os="mac" data-file="Hollow-Rounds-Mac.dmg">
+        <span class="badge"><span data-ar>مناسبة لجهازك</span><span data-en>Your device</span></span>
+        <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+        <b><span data-ar>ماك</span><span data-en>Mac</span></b>
+        <span class="meta">Intel + Apple Silicon · .dmg <span class="size"></span></span>
+        <span class="go"><span data-ar>تحميل ←</span><span data-en>Download →</span></span>
+      </a>
+      <a class="card" data-os="linux" data-file="Hollow-Rounds-Linux.AppImage">
+        <span class="badge"><span data-ar>مناسبة لجهازك</span><span data-en>Your device</span></span>
+        <svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.8-3.6 4.3 0 1.4.4 2.4-.4 3.7-1 1.6-3 3.9-3 6.6 0 .8.2 1.4.5 1.9-.8.4-2 .9-1.7 1.8.3 1 2.4.6 3.6 1.3 1.3.7 2.6.6 3.3-.3h2.6c.7.9 2 1 3.3.3 1.2-.7 3.3-.3 3.6-1.3.3-.9-.9-1.4-1.7-1.8.3-.5.5-1.1.5-1.9 0-2.7-2-5-3-6.6-.8-1.3-.4-2.3-.4-3.7C15.6 3.8 14.2 2 12 2zm-1.6 3.6c.5 0 .8.6.8 1.2s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.2.8-1.2zm3.2 0c.5 0 .8.6.8 1.2s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.2.8-1.2zM12 9c1 0 2.2.6 2.2 1.1S13 11.4 12 11.4s-2.2-.8-2.2-1.3S11 9 12 9z"/></svg>
+        <b><span data-ar>لينكس</span><span data-en>Linux</span></b>
+        <span class="meta">x64 · .AppImage <span class="size"></span></span>
+        <span class="go"><span data-ar>تحميل ←</span><span data-en>Download →</span></span>
+      </a>
+      <a class="card" data-os="android" data-file="Hollow-Rounds-Android.apk">
+        <span class="badge"><span data-ar>مناسبة لجهازك</span><span data-en>Your device</span></span>
+        <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.8-3.1a.4.4 0 00-.7-.4l-1.8 3.1a11 11 0 00-9.8 0L5.3 6a.4.4 0 00-.7.4l1.8 3.1A10.4 10.4 0 001 18h22a10.4 10.4 0 00-5.4-8.5zM7 15.3a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2zm10 0a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2z"/></svg>
+        <b><span data-ar>أندرويد</span><span data-en>Android</span></b>
+        <span class="meta">Android 7+ · .apk <span class="size"></span></span>
+        <span class="go"><span data-ar>تحميل ←</span><span data-en>Download →</span></span>
+      </a>
+      <a class="card" data-os="ios" href="play/">
+        <span class="badge"><span data-ar>مناسبة لجهازك</span><span data-en>Your device</span></span>
+        <svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 012 2v18a2 2 0 01-2 2H7a2 2 0 01-2-2V3a2 2 0 012-2zm0 3v15h10V4zm5 16.2a1 1 0 100 2 1 1 0 000-2z"/></svg>
+        <b><span data-ar>آيفون / آيباد</span><span data-en>iPhone / iPad</span></b>
+        <span class="meta"><span data-ar>من Safari ← الشاشة الرئيسية</span><span data-en>Safari → Home Screen</span></span>
+        <span class="go"><span data-ar>افتح وثبّت ←</span><span data-en>Open & install →</span></span>
+      </a>
+    </div>
+    <p class="relinfo" id="relinfo"></p>
+  </div>
+</section>
+
+<section id="shots" style="padding-top:20px">
+  <div class="wrap">
+    <h2><span data-ar>من داخل اللعبة</span><span data-en>Screenshots</span></h2>
+    <p class="lead"><span data-ar>بيوت مهجورة، غابات، مقابر، ثلج… وكل مرحلة شكلها غير.</span><span data-en>Abandoned houses, forests, graveyards, snow… every level looks different.</span></p>
+    <div class="shots">
+      <button><img src="shots/boss.jpg" alt="boss" loading="lazy"></button>
+      <button><img src="shots/l2.jpg" alt="forest" loading="lazy"></button>
+      <button><img src="shots/l1.jpg" alt="house" loading="lazy"></button>
+      <button><img src="shots/l4.jpg" alt="cabin" loading="lazy"></button>
+      <button><img src="shots/menu.jpg" alt="menu" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span data-ar>شو فيها</span><span data-en>What's inside</span></h2>
+    <p class="lead"><span data-ar>حملة طويلة، وطور نجاة بلا نهاية.</span><span data-en>A long campaign and an endless survival mode.</span></p>
+    <div class="feats">
+      <div class="feat"><div class="n">100</div><b><span data-ar>مرحلة</span><span data-en>Levels</span></b><p><span data-ar>10 عوالم مختلفة، وكل مرحلة إلها 3 نجوم تجمعها.</span><span data-en>10 different worlds, 3 stars to earn in each level.</span></p></div>
+      <div class="feat"><div class="n">400</div><b><span data-ar>سلاح</span><span data-en>Weapons</span></b><p><span data-ar>مسدسات ورشاشات وبنادق وأكثر، وكل واحد إله طابعه.</span><span data-en>Pistols, SMGs, rifles and more, each with its own feel.</span></p></div>
+      <div class="feat"><div class="n">∞</div><b><span data-ar>طور النجاة</span><span data-en>Survival</span></b><p><span data-ar>جولات ورا جولات لحد ما تموت. قدّيش بتصمد؟</span><span data-en>Wave after wave until you fall. How long can you last?</span></p></div>
+      <div class="feat"><div class="n">☠</div><b><span data-ar>زومبي وزعماء</span><span data-en>Zombies & bosses</span></b><p><span data-ar>أنواع زومبي كثيرة، كلاب، منفجرين، وزعماء ضخام.</span><span data-en>Many zombie types, dogs, bloaters and huge bosses.</span></p></div>
+      <div class="feat"><div class="n">⚙</div><b><span data-ar>تطويرات</span><span data-en>Upgrades</span></b><p><span data-ar>اجمع عملات وطوّر شخصيتك بين المراحل.</span><span data-en>Earn coins and upgrade between levels.</span></p></div>
+      <div class="feat"><div class="n">⟳</div><b><span data-ar>تحديثات تلقائية</span><span data-en>Auto-updates</span></b><p><span data-ar>لما ينزل تحديث بتطلعلك رسالة داخل اللعبة. ما بتحتاج تنزّلها من جديد.</span><span data-en>Updates show up inside the game. No need to download again.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top:20px">
+  <div class="wrap" style="max-width:820px">
+    <h2><span data-ar>طريقة التثبيت</span><span data-en>How to install</span></h2>
+    <p class="lead"><span data-ar>النسخ مش موقّعة من Microsoft أو Apple، فبتطلع تحذيرات أول مرة. هاي الطريقة.</span><span data-en>The builds aren't signed by Microsoft or Apple, so you'll see a warning the first time. Here's how.</span></p>
+    <details data-os="windows"><summary><span data-ar>ويندوز</span><span data-en>Windows</span></summary><div>
+      <ol data-ar><li>شغّل الملف اللي نزّلته.</li><li>إذا طلع «Windows protected your PC» اضغط <b>More info</b> وبعدين <b>Run anyway</b>.</li><li>بتنعمل اختصار على سطح المكتب.</li></ol>
+      <ol data-en><li>Run the file you downloaded.</li><li>If “Windows protected your PC” shows up, click <b>More info</b>, then <b>Run anyway</b>.</li><li>A desktop shortcut is created.</li></ol>
+    </div></details>
+    <details data-os="mac"><summary><span data-ar>ماك</span><span data-en>Mac</span></summary><div>
+      <ol data-ar><li>افتح ملف ‎.dmg واسحب اللعبة لمجلد <b>Applications</b>.</li><li>أول مرة: كليك يمين على اللعبة ← <b>فتح</b> ← <b>فتح</b>.</li><li>إذا قال إنها «تالفة»، افتح Terminal واكتب:<br><code>xattr -cr "/Applications/Hollow Rounds.app"</code></li></ol>
+      <ol data-en><li>Open the .dmg and drag the game into <b>Applications</b>.</li><li>First time: right-click the game → <b>Open</b> → <b>Open</b>.</li><li>If it says the app is “damaged”, open Terminal and run:<br><code>xattr -cr "/Applications/Hollow Rounds.app"</code></li></ol>
+    </div></details>
+    <details data-os="linux"><summary><span data-ar>لينكس</span><span data-en>Linux</span></summary><div>
+      <ol data-ar><li>كليك يمين على الملف ← Properties ← فعّل «Allow executing as program».</li><li>أو من Terminal: <code>chmod +x Hollow-Rounds-Linux.AppImage</code></li><li>شغّله بدبل كليك.</li></ol>
+      <ol data-en><li>Right-click the file → Properties → enable “Allow executing as program”.</li><li>Or in a terminal: <code>chmod +x Hollow-Rounds-Linux.AppImage</code></li><li>Double-click to run.</li></ol>
+    </div></details>
+    <details data-os="android"><summary><span data-ar>أندرويد</span><span data-en>Android</span></summary><div>
+      <ol data-ar><li>نزّل ملف ‎.apk وافتحه من الإشعارات أو مجلد التنزيلات.</li><li>إذا طلب، اسمح «بالتثبيت من مصادر غير معروفة» للمتصفح.</li><li>اضغط <b>تثبيت</b>. اللعبة بتشتغل بالعرض.</li></ol>
+      <ol data-en><li>Download the .apk and open it from notifications or Downloads.</li><li>If asked, allow “install unknown apps” for your browser.</li><li>Tap <b>Install</b>. The game plays in landscape.</li></ol>
+    </div></details>
+    <details data-os="ios"><summary><span data-ar>آيفون / آيباد</span><span data-en>iPhone / iPad</span></summary><div>
+      <ol data-ar><li>افتح <a href="play/">صفحة اللعبة</a> بمتصفح <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆</b> ← <b>إضافة إلى الشاشة الرئيسية</b>.</li><li>افتحها من الأيقونة. بتشتغل بدون نت وبتتحدّث لحالها.</li></ol>
+      <ol data-en><li>Open the <a href="play/">game page</a> in <b>Safari</b>.</li><li>Tap Share <b>⬆</b> → <b>Add to Home Screen</b>.</li><li>Launch it from the icon. It works offline and updates itself.</li></ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Hollow Rounds · <span id="footVer"></span> · <a href="https://github.com/JawadAbuHalaweh/Hollow-Rounds-Releases/releases"><span data-ar>كل الإصدارات</span><span data-en>All releases</span></a></div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+(() => {
+  const REPO = 'JawadAbuHalaweh/Hollow-Rounds-Releases';
+  const DL = (f) => `https://github.com/${REPO}/releases/latest/download/${f}`;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // language: remembered per viewer, default Arabic
+  let lang = 'ar';
+  try { lang = localStorage.getItem('hr-lang') || 'ar'; } catch {}
+  const setLang = (l) => {
+    lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    $('#langBtn').textContent = l === 'ar' ? 'English' : 'العربية';
+    try { localStorage.setItem('hr-lang', l); } catch {}
+    render();
+  };
+  $('#langBtn').onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
+
+  // installer links
+  for (const c of $$('.card[data-file]')) c.href = DL(c.dataset.file);
+
+  // which system is this?
+  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const os = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(plat) && navigator.maxTouchPoints > 1) ? 'ios'
+    : /Android/i.test(ua) ? 'android' : /Win/i.test(plat) || /Windows/.test(ua) ? 'windows'
+    : /Mac/i.test(plat) ? 'mac' : /Linux|X11|CrOS/i.test(plat + ua) ? 'linux' : null;
+  const rec = os && $(`.card[data-os="${os}"]`);
+  if (rec) { rec.classList.add('rec'); $('#cards').prepend(rec); const d = $(`details[data-os="${os}"]`); if (d) { d.open = true; d.parentNode.insertBefore(d, $('#install details')); } }
+  const NAMES = { windows: ['ويندوز', 'Windows'], mac: ['ماك', 'Mac'], linux: ['لينكس', 'Linux'], android: ['أندرويد', 'Android'], ios: ['آيفون', 'iPhone'] };
+
+  let rel = null;
+  const fmtMB = (b) => (b / 1048576).toFixed(b > 104857600 ? 0 : 1) + ' MB';
+  const fmtDate = (s) => new Date(s).toLocaleDateString(lang === 'ar' ? 'ar' : 'en', { year: 'numeric', month: 'long', day: 'numeric' });
+  function render() {
+    if (rec) {
+      $('#mainCta').href = rec.href;
+      $('#ctaText').textContent = lang === 'ar' ? (os === 'ios' ? 'افتح اللعبة وثبّتها' : 'حمّل نسخة ' + NAMES[os][0]) : (os === 'ios' ? 'Open & install' : 'Download for ' + NAMES[os][1]);
+    }
+    if (!rel) return;
+    const v = rel.version;
+    $('#verChip').hidden = false; $('#verChip').innerHTML = (lang === 'ar' ? 'الإصدار ' : 'Version ') + '<b>' + v + '</b>';
+    $('#footVer').textContent = 'v' + v;
+    $('#relinfo').innerHTML = rel.date ? (lang === 'ar' ? `آخر نسخة للتحميل: <b>${rel.tag}</b> · ${fmtDate(rel.date)} — واللعبة نفسها بتتحدّث لـ <b>${v}</b> من جوّا.` : `Latest installers: <b>${rel.tag}</b> · ${fmtDate(rel.date)} — the game updates itself to <b>${v}</b> from inside.`) : '';
+  }
+
+  // sizes and dates from the latest GitHub release; the game version from version.json
+  Promise.allSettled([
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => r.ok ? r.json() : Promise.reject()),
+    fetch('version.json', { cache: 'no-store' }).then((r) => r.json()),
+  ]).then(([g, v]) => {
+    rel = { version: v.value?.version || g.value?.tag_name?.replace(/^v/, '') || '' };
+    if (g.value) {
+      rel.tag = g.value.tag_name; rel.date = g.value.published_at;
+      for (const a of g.value.assets || []) { const c = $(`.card[data-file="${a.name}"] .size`); if (c) c.textContent = '⁦' + fmtMB(a.size) + '⁩'; }
+    }
+    if (!rel.version) rel = null;
+    render();
+  });
+
+  // screenshot lightbox
+  const lb = $('#lb');
+  for (const b of $$('.shots button')) b.onclick = () => { $('img', lb).src = $('img', b).src; lb.classList.add('on'); };
+  lb.onclick = () => lb.classList.remove('on');
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
